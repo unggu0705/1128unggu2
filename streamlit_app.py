@@ -1,6 +1,7 @@
 import streamlit as st
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
+import io
 from math import gcd
 
 # -----------------------------------------------------------
@@ -72,8 +73,12 @@ ax.set_xticks([])
 ax.set_yticks([])
 ax.set_aspect('equal')
 
-# Streamlit에 그래프 출력
-st.pyplot(fig)
+# Streamlit에 그래프 출력 (고정된 크기로 표시하여 스크롤 방지)
+buf = io.BytesIO()
+fig.savefig(buf, format='png', bbox_inches='tight', dpi=150)
+buf.seek(0)
+st.image(buf, use_container_width=False, width=480)
+plt.close(fig)
 
 # -----------------------------------------------------------
 # 4. 결과 및 원리 설명 (텍스트 & 수식)
